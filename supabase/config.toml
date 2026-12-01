@@ -1,0 +1,3 @@
+project_id = "eycpzikdvudpyhgnrvgp"
+[functions.subido-feed]
+verify_jwt = false
