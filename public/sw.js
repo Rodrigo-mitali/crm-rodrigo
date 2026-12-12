@@ -10,16 +10,16 @@
  */
 
 // Troque a versao (v1 -> v2 ...) sempre que quiser invalidar o cache antigo.
-const CACHE = "flowcrm-v3"; // v3: ícones novos (símbolo neutro)
+const CACHE = "flowcrm-v4"; // v4: logo da empresa e ícones atualizados
 
 // App shell minimo pre-cacheado no install.
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/pwa-icon.svg",
-  "/pwa-192.png",
-  "/pwa-512.png",
+  "/favicon.png",
+  "/__l5e/assets-v1/8f64b267-1b44-4185-baba-5ad03a95cec6/mitali-pwa-192.png",
+  "/__l5e/assets-v1/a308010d-9c27-4f08-9dc5-d8cad2474224/mitali-pwa-512.png",
 ];
 
 // --- install: pre-cache do shell e ativacao imediata -----------------------

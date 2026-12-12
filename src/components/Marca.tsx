@@ -34,8 +34,13 @@ type MarcaProps = {
 export function Marca({ fundo, compacta = false, className }: MarcaProps) {
   const arquivo = fundo === "escuro" ? MARCA.logo.escura : MARCA.logo.clara;
 
-  if (arquivo && !compacta) {
-    return <img src={arquivo} alt={MARCA.nome} className={cn("h-8 w-auto", className)} />;
+  if (arquivo) {
+    return (
+      <span className={cn("inline-flex h-8 shrink-0 items-center", className)}>
+        <img src={arquivo} alt="Logo da empresa" className="h-full w-auto object-contain" />
+        <span className="sr-only">{MARCA.nome}</span>
+      </span>
+    );
   }
 
   return (

@@ -11,6 +11,8 @@
  * Enquanto a logo do produto não chega, `logo` fica vazio e o componente
  * desenha o símbolo neutro (funil em navy) com o nome em texto.
  */
+import logoEmpresa from "@/assets/mitali-logo.png.asset.json";
+
 export interface Marca {
   /** Nome exibido na sidebar, no login e no título da aba. */
   nome: string;
@@ -27,5 +29,5 @@ export interface Marca {
 export const MARCA: Marca = {
   nome: "Flow CRM",
   descricao: "CRM com WhatsApp, e-mail e IA para a equipe comercial.",
-  logo: { clara: null, escura: null },
+  logo: { clara: logoEmpresa.url, escura: logoEmpresa.url },
 };
