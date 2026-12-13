@@ -32,7 +32,9 @@ type MarcaProps = {
 
 /** Marca do produto (nome e logo vêm de `config/marca.ts`). */
 export function Marca({ fundo, compacta = false, className }: MarcaProps) {
-  const arquivo = fundo === "escuro" ? MARCA.logo.escura : MARCA.logo.clara;
+  const completo = fundo === "escuro" ? MARCA.logo.escura : MARCA.logo.clara;
+  // O símbolo tem quadrados navy: só serve em fundo claro. No escuro, fica o logo inteiro.
+  const arquivo = compacta && fundo === "claro" && MARCA.logo.simbolo ? MARCA.logo.simbolo : completo;
 
   if (arquivo) {
     return (

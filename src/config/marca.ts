@@ -11,7 +11,11 @@
  * Enquanto a logo do produto não chega, `logo` fica vazio e o componente
  * desenha o símbolo neutro (funil em navy) com o nome em texto.
  */
-import logoEmpresa from "@/assets/mitali-logo.png.asset.json";
+// Arquivos no próprio repositório (não em /__l5e/...), para o logo aparecer em
+// qualquer lugar que rode o app: no Lovable, localmente e em outro deploy.
+import logoClara from "@/assets/mitali-logo-clara.png";
+import logoEscura from "@/assets/mitali-logo-escura.png";
+import logoSimbolo from "@/assets/mitali-simbolo.png";
 
 export interface Marca {
   /** Nome exibido na sidebar, no login e no título da aba. */
@@ -22,12 +26,13 @@ export interface Marca {
    * Logo em arquivo (caminho em /public ou URL). `clara` é a versão para fundo
    * claro; `escura`, para fundo escuro (sidebar navy, dark mode). Nunca
    * inverter por CSS: arquivo dedicado para cada fundo (DS, seção 9).
+   * `simbolo` é só o ícone, sem o nome, para espaços estreitos (sidebar recolhida).
    */
-  logo: { clara: string | null; escura: string | null };
+  logo: { clara: string | null; escura: string | null; simbolo?: string | null };
 }
 
 export const MARCA: Marca = {
   nome: "Flow CRM",
   descricao: "CRM com WhatsApp, e-mail e IA para a equipe comercial.",
-  logo: { clara: logoEmpresa.url, escura: logoEmpresa.url },
+  logo: { clara: logoClara, escura: logoEscura, simbolo: logoSimbolo },
 };
